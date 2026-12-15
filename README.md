@@ -1,6 +1,6 @@
 # CougarScan
 
-![Social Preview](.\docs\social_preview.png)
+![Social Preview](docs/social_preview.png)
 
 ## 📖 О проекте
 
@@ -51,30 +51,53 @@
 ## 📁 Структура проекта
 
 ```
-code_analyzer/
-├── domain/                          # 🎯 Domain Layer (Enterprise Business Rules)
-│   ├── __init__.py
-│   ├── enums.py                     # Перечисления ElementType, DependencyType
-│   ├── location.py                  # Сущность Location
-│   ├── code_element.py              # Сущность CodeElement
-│   ├── source_file.py               # Сущность SourceFile
-│   ├── dependency.py                # Сущность Dependency
-│   └── metric.py                    # Сущность Metric
+CougarScan/
 │
-├── tests/                           # 🧪 Тесты для Domain Layer
+├── project_code/                          # 🎯 Основной код проекта
 │   ├── __init__.py
-│   ├── test_enums.py
-│   ├── test_location.py
-│   ├── test_code_element.py
-│   ├── test_source_file.py
-│   ├── test_dependency.py
-│   └── test_metric.py
+│   │
+│   ├── domain/                            # 🧬 Domain Layer (Enterprise Business Rules)
+│   │   ├── __init__.py
+│   │   ├── enums.py                       # Перечисления ElementType, DependencyType
+│   │   ├── location.py                    # Сущность Location
+│   │   ├── code_element.py                # Сущность CodeElement
+│   │   ├── source_file.py                 # Сущность SourceFile
+│   │   ├── dependency.py                  # Сущность Dependency
+│   │   └── metric.py                      # Сущность Metric
+│   │
+│   └── tests/                             # 🧪 Тесты
+│       │   __init__.py
+│       │
+│       └── domain/                        # Тесты для Domain Layer
+│           ├── __init__.py
+│           ├── test_enums.py
+│           ├── test_location.py
+│           ├── test_code_element.py
+│           ├── test_source_file.py
+│           ├── test_dependency.py
+│           └── test_metric.py
+|
+├── View/                                  # 📐 Диаграммы StarUML
+│   ├── html-docs/                         # HTML-экспорт диаграмм
+│   │   ├── assets/
+│   │   ├── contents/
+│   │   ├── diagrams/
+│   │   └── index.html
+│   │
+│   └── pdf/
+│       └── CougarScan View.pdf            # PDF-версия диаграмм
 │
-├── .coveragerc                      # ⚙️ Конфигурация coverage
-├── requirements.txt                 # 📦 Зависимости
-├── run_tests.sh                     # 🚀 Скрипт запуска тестов (Unix)
-├── run_tests.bat                    # 🚀 Скрипт запуска тестов (Windows)
-└── README.md                        # 📖 Документация
+├── docs/                                  # 📄 Документация
+│   └── social_preview.png                 # Превью для репозитория
+│
+|
+├── .coveragerc                            # ⚙️ Конфигурация coverage
+├── .gitignore                             # Игнорируемые файлы Git
+├── coverage_report.txt                    # Текстовый отчёт о покрытии
+├── LICENSE                                # 📜 Лицензия
+├── README.md                              # 📖 Документация проекта
+├── requirements.txt                       # 📦 Зависимости проекта
+└── run_tests.bat                          # 🚀 Скрипт запуска тестов (Windows)
 ```
 
 ---
